@@ -1,0 +1,33 @@
+diff --git a/UefiCpuPkg/Library/CpuExceptionHandlerLib/AArch64/CpuExceptionHandlerLib.c b/UefiCpuPkg/Library/CpuExceptionHandlerLib/AArch64/CpuExceptionHandlerLib.c
+index 9116ba9..135fc69 100644
+--- a/UefiCpuPkg/Library/CpuExceptionHandlerLib/AArch64/CpuExceptionHandlerLib.c
++++ b/UefiCpuPkg/Library/CpuExceptionHandlerLib/AArch64/CpuExceptionHandlerLib.c
+@@ -435,6 +435,28 @@ DumpCpuContext (
+   // aren't guaranteed to succeed.
+   LogToConsole (UnicodeBuffer);
+ 
++  // Compact final fault summary on a single line so PC/Driver/LR/FAR are never split across screen clears
++  DEBUG_CODE_BEGIN ();
++  {
++    UINTN   FaultImgBase = 0;
++    UINTN   FaultHdrSz   = 0;
++    UINTN   LrImgBase    = 0;
++    UINTN   LrHdrSz      = 0;
++    CHAR8  *FaultPdb     = GetImageName (SystemContext.SystemContextAArch64->ELR, &FaultImgBase, &FaultHdrSz);
++    CHAR8  *LrPdb        = GetImageName (SystemContext.SystemContextAArch64->LR, &LrImgBase, &LrHdrSz);
++    DEBUG ((
++      DEBUG_ERROR,
++      "FAULT %a+0x%x LR=%a+0x%x ESR=0x%08lx FAR=0x%lx\n",
++      FaultPdb != NULL ? BaseName (FaultPdb) : "?",
++      FaultPdb != NULL ? (UINT32)(SystemContext.SystemContextAArch64->ELR - FaultImgBase) : 0,
++      LrPdb != NULL ? BaseName (LrPdb) : "?",
++      LrPdb != NULL ? (UINT32)(SystemContext.SystemContextAArch64->LR - LrImgBase) : 0,
++      SystemContext.SystemContextAArch64->ESR,
++      SystemContext.SystemContextAArch64->FAR
++      ));
++  }
++  DEBUG_CODE_END ();
++
+   ASSERT (FALSE);
+   CpuDeadLoop ();
+ }

@@ -187,11 +187,13 @@ def compile_boot_shim (boot_shim_config: dict, fd_config: dict) -> bool:
 
     # Get Kernel Header Flag
     requires_kernel_header = boot_shim_config.get ("requires_kernel_header", False)
+    zero_text_offset       = boot_shim_config.get ("zero_text_offset", False)
 
     # Set Compile Command
     cmd = [
         "make",
         f"REQUIRES_KERNEL_HEADER={int (requires_kernel_header)}",
+        f"ZERO_TEXT_OFFSET={int (zero_text_offset)}",
         f"FD_BASE={fd_base}",
         f"FD_SIZE={fd_size}"
     ]
@@ -328,9 +330,10 @@ def create_android_boot_img (ctx: BuildContext, image_kernel_config: dict, image
     cmd = [
         sys.executable, str (mkbootimg),
         "--kernel",     str (android_kernel),
-        "--ramdisk",    "Resources/ramdisk",
         "-o",           output_file_name
     ]
+    if not image_config.get ("use_empty_ramdisk", False):
+        cmd.extend (["--ramdisk", "Resources/ramdisk"])
 
     # mkbootimg Argument Map
     argument_map = {
@@ -485,7 +488,7 @@ def main ():
     cleanup_old_build (ctx.device, ctx.device_model, ctx.cleanup)
 
     # Remove Mu_Basecore Patches
-    for patch_name in ["Auth-Service.patch", "Boot-Manager.patch", "Timer.patch", "Usb-Bus.patch"]:
+    for patch_name in ["Auth-Service.patch", "Boot-Manager.patch", "Gic-Spurious.patch", "Timer.patch", "Usb-Bus.patch"]:
         handle_git_patch (MU_BASECORE_PATH, patch_name, True)
 
     # Update Local Repo
@@ -506,7 +509,7 @@ def main ():
         sys.exit (1)
 
     # Apply Mu_Basecore Patches
-    for patch_name in ["Auth-Service.patch", "Boot-Manager.patch", "Timer.patch", "Usb-Bus.patch"]:
+    for patch_name in ["Auth-Service.patch", "Boot-Manager.patch", "Gic-Spurious.patch", "Timer.patch", "Usb-Bus.patch"]:
         if not handle_git_patch (MU_BASECORE_PATH, patch_name, False):
             logger.error (f"Failed to Apply \"{patch_name}\" Git Patch!")
             sys.exit (1)

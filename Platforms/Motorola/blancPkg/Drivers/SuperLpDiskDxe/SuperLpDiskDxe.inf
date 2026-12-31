@@ -1,0 +1,35 @@
+## @file
+#  Android Super Logical Partition & Nested GPT Virtual Disk Driver
+#
+#  SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = SuperLpDiskDxe
+  FILE_GUID                      = 6C3A91D4-8E22-4B79-9F10-4D8E21A3C6B7
+  MODULE_TYPE                    = UEFI_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = SuperLpDiskDxeEntry
+
+[Sources]
+  LpMetadata.h
+  LpMetadataParser.c
+  SuperLpDiskDxe.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+
+[LibraryClasses]
+  BaseMemoryLib
+  DebugLib
+  DevicePathLib
+  MemoryAllocationLib
+  UefiBootServicesTableLib
+  UefiDriverEntryPoint
+  UefiLib
+
+[Protocols]
+  gEfiBlockIoProtocolGuid        ## BY_START
+  gEfiDevicePathProtocolGuid     ## BY_START
+  gEfiDiskIoProtocolGuid         ## TO_START

@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 680 860"
+     width="680"
+     height="860">
+  <defs>
+    <!-- Clip path for circular Renegade badge (center 340, 295; radius 272) -->
+    <clipPath id="badgeClip">
+      <circle cx="340" cy="295" r="272"/>
+    </clipPath>
+
+    <!-- Base blue disc (#1a7dc1 matching edk2-msm8998 original) -->
+    <linearGradient id="discBlue" x1="15%" y1="8%" x2="88%" y2="92%">
+      <stop offset="0%" stop-color="#2083c8"/>
+      <stop offset="48%" stop-color="#1a7dc1"/>
+      <stop offset="100%" stop-color="#1678bc"/>
+    </linearGradient>
+
+    <!-- Subtle top-left rim highlight gradient -->
+    <linearGradient id="rimHighlight" x1="15%" y1="5%" x2="68%" y2="68%">
+      <stop offset="0%" stop-color="#5cb4ed" stop-opacity="0.68"/>
+      <stop offset="32%" stop-color="#3a98d8" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#1a7dc1" stop-opacity="0.0"/>
+    </linearGradient>
+
+    <!-- Subtle bottom-right rim depth -->
+    <linearGradient id="rimShadow" x1="25%" y1="25%" x2="90%" y2="95%">
+      <stop offset="0%" stop-color="#003f6e" stop-opacity="0.0"/>
+      <stop offset="72%" stop-color="#004a80" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#00355e" stop-opacity="0.42"/>
+    </linearGradient>
+
+    <!-- Golden-amber 3D sphere shading -->
+    <radialGradient id="amberSphere" cx="62%" cy="32%" r="68%" fx="65%" fy="28%">
+      <stop offset="0%" stop-color="#ffbe4a"/>
+      <stop offset="32%" stop-color="#f2aa39"/>
+      <stop offset="72%" stop-color="#e59a2e"/>
+      <stop offset="100%" stop-color="#d28420"/>
+    </radialGradient>
+
+    <!-- Glossy upper-right specular highlight on the golden sphere -->
+    <radialGradient id="amberGloss" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffe7aa" stop-opacity="0.80"/>
+      <stop offset="55%" stop-color="#ffd074" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#ffbe4a" stop-opacity="0.0"/>
+    </radialGradient>
+
+    <!-- Crisp silver-white pill shading (#cccccc original tone) -->
+    <linearGradient id="pillFill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d4d4d4"/>
+      <stop offset="55%" stop-color="#cccccc"/>
+      <stop offset="100%" stop-color="#c3c3c3"/>
+    </linearGradient>
+
+    <!-- Soft contact drop shadow under foreground emblem elements -->
+    <filter id="elemShadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="4" dy="7" stdDeviation="6.5" flood-color="#003861" flood-opacity="0.40"/>
+    </filter>
+
+    <!-- TianoCore 3D beveled orange asterisk shading -->
+    <linearGradient id="starLit" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff851b"/>
+      <stop offset="100%" stop-color="#ea6100"/>
+    </linearGradient>
+    <linearGradient id="starShade" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c94700"/>
+      <stop offset="100%" stop-color="#9e3300"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Pure black background matching UEFI BGRT / BootGraphicsLib -->
+  <rect x="0" y="0" width="680" height="860" fill="#000000"/>
+
+  <!-- ==================== PROJECT RENEGADE EMBLEM ==================== -->
+  <!-- Badge center: (340, 295), Radius: 272 -->
+  <g id="renegade-emblem">
+    <!-- Base blue disc -->
+    <circle cx="340" cy="295" r="272" fill="url(#discBlue)"/>
+
+    <!-- Clipped interior: unified flat 45-degree Material long shadow (#0071bd) + rim bevels -->
+    <g clip-path="url(#badgeClip)">
+      <!-- All three 45-deg shadow silhouettes share exact solid fill #0071bd (no overlap seams) -->
+      <g fill="#0071bd">
+        <!-- Vertical left pill (x=174.8..251.0, y=116.2..460.2, rx=27)
+             Top-right 45-deg tangent: (243.1, 124.1); Bottom-left 45-deg tangent: (182.7, 452.3) -->
+        <polygon points="243.1,124.1 663.1,544.1 560,647 182.7,452.3 182.7,160"/>
+
+        <!-- Golden sphere (cx=396.8, cy=195.8, r=79.6)
+             45-deg tangents: (396.8+56.3, 195.8-56.3)=(453.1, 139.5) and (340.5, 252.1) -->
+        <polygon points="453.1,139.5 760,446.4 647.4,559 340.5,252.1"/>
+
+        <!-- Angled lower-right pill (center 404.6, 399.2, angle +30 deg, len 215.6, thick 76.6, rx 27)
+             Upper-right 45-deg tangent ~ (508, 434); lower-left 45-deg tangent ~ (314, 412) -->
+        <polygon points="508,434 740,666 520,760 314,412"/>
+      </g>
+
+      <!-- Subtle outer top-left bevel highlight & bottom-right depth -->
+      <circle cx="340" cy="295" r="270" fill="none" stroke="url(#rimHighlight)" stroke-width="5"/>
+      <circle cx="340" cy="295" r="270" fill="none" stroke="url(#rimShadow)" stroke-width="6"/>
+    </g>
+
+    <!-- Foreground shapes forming the iconic stylized "R" -->
+    <g filter="url(#elemShadow)">
+      <!-- 1. Left vertical rounded pill -->
+      <rect x="174.8" y="116.2" width="76.2" height="344.0" rx="27" ry="27" fill="url(#pillFill)"/>
+
+      <!-- 2. Top-right golden-amber glossy sphere -->
+      <g>
+        <circle cx="396.8" cy="195.8" r="79.6" fill="url(#amberSphere)"/>
+        <!-- Specular glossy highlight ellipse rotated along upper-right curve -->
+        <ellipse cx="436" cy="164" rx="22" ry="12"
+                 transform="rotate(42 436 164)"
+                 fill="url(#amberGloss)"/>
+      </g>
+
+      <!-- 3. Bottom-right angled rounded pill (+30 deg) -->
+      <g transform="translate(404.6, 399.2) rotate(30)">
+        <rect x="-107.8" y="-38.3" width="215.6" height="76.6" rx="27" ry="27" fill="url(#pillFill)"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- ==================== POWERED BY TIANOCORE * ==================== -->
+  <!-- Centered horizontally beneath emblem (x=54..626, width 572) -->
+  <g id="tianocore-wordmark" transform="translate(54, 692)">
+    <!-- "Powered by" thin clean sans-serif -->
+    <text x="6" y="34"
+          font-family="'Sarasa Gothic SC', 'DejaVu Sans', 'Liberation Sans', sans-serif"
+          font-weight="300"
+          font-size="40"
+          letter-spacing="0.6"
+          fill="#f2f2f2">Powered by</text>
+
+    <!-- "tianocore" crisp geometric lowercase wordmark (pure vector strokes, exact proportions) -->
+    <g transform="translate(4, 60)" fill="none" stroke="#ffffff" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round">
+      <!-- t (clean straight vertical stem like original tianocore logo) -->
+      <line x1="12" y1="2" x2="12" y2="73"/>
+      <line x1="2" y1="23" x2="25" y2="23"/>
+
+      <!-- i -->
+      <line x1="42" y1="23" x2="42" y2="73"/>
+      <circle cx="42" cy="7" r="2.1" fill="#ffffff" stroke-width="3.0"/>
+
+      <!-- a (geometric single-story circle + right stem) -->
+      <circle cx="86" cy="48" r="25"/>
+      <line x1="111" y1="23" x2="111" y2="73"/>
+
+      <!-- n -->
+      <path d="M 131,73 L 131,23 M 131,45 A 21,22 0 0 1 173,45 L 173,73"/>
+
+      <!-- o -->
+      <circle cx="215" cy="48" r="25"/>
+
+      <!-- c -->
+      <path d="M 296,31.5 A 25,25 0 1 0 296,64.5"/>
+
+      <!-- o -->
+      <circle cx="334" cy="48" r="25"/>
+
+      <!-- r -->
+      <path d="M 376,73 L 376,23 M 376,43 A 19,20 0 0 1 397,23.5"/>
+
+      <!-- e -->
+      <path d="M 451,58 A 25,25 0 1 1 454,48 L 405,48"/>
+    </g>
+
+    <!-- 3D Beveled 6-ray Orange TianoCore Asterisk (*) with crisp spacing after 'e' -->
+    <g id="tianocore-asterisk" transform="translate(528, 106)">
+      <!-- Arm 1: vertical (0 deg) -->
+      <g transform="rotate(0)">
+        <polygon points="0,-42 -5.8,-38.8 -5.8,38.8 0,42" fill="url(#starLit)"/>
+        <polygon points="0,-42 5.8,-38.8 5.8,38.8 0,42" fill="url(#starShade)"/>
+      </g>
+      <!-- Arm 2: +60 deg -->
+      <g transform="rotate(60)">
+        <polygon points="0,-42 -5.8,-38.8 -5.8,38.8 0,42" fill="url(#starLit)"/>
+        <polygon points="0,-42 5.8,-38.8 5.8,38.8 0,42" fill="url(#starShade)"/>
+      </g>
+      <!-- Arm 3: -60 deg -->
+      <g transform="rotate(-60)">
+        <polygon points="0,-42 -5.8,-38.8 -5.8,38.8 0,42" fill="url(#starLit)"/>
+        <polygon points="0,-42 5.8,-38.8 5.8,38.8 0,42" fill="url(#starShade)"/>
+      </g>
+      <!-- Center bright orange core -->
+      <circle cx="0" cy="0" r="6.0" fill="#f06808"/>
+    </g>
+  </g>
+</svg>
